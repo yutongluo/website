@@ -1,122 +1,129 @@
-
 {
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
     "name": "Yutong Luo",
-    "label": "Senior Software Engineer",
-    "picture": "",
+    "label": "Principal Software Engineer",
     "email": "yutong@yutongluo.com",
     "phone": "(206) 472-9699",
-    "website": "https://www.yutongluo.com",
+    "url": "https://www.yutongluo.com",
+    "summary": "Principal engineer with 10 years building large-scale distributed data systems. Leads stateful stream processing for Azure Stream Analytics (ASA) and is the primary technical contact for its largest internal customer. Takes ambiguous cross-team problems from customer requirements to production, using AI agents to widen test coverage.",
     "location": {
+      "city": "Seattle",
+      "region": "WA",
+      "countryCode": "US"
     },
     "profiles": [
-    ],
-    "summary": "Little is known about our bespectacled subject, besides his ability to code. Through rigorous training in the famed co-op program at University of Waterloo, he has interned at companies big and small. Through this process, he transformed from a novice who gets code to work to a man with an obsession for writing the perfect code. Now on a quest for an unobtainable goal, he is determined to be the best."
+      {
+        "network": "LinkedIn",
+        "username": "yutong-luo",
+        "url": "https://www.linkedin.com/in/yutongluo/"
+      },
+      {
+        "network": "GitHub",
+        "username": "yutongluo",
+        "url": "https://github.com/yutongluo"
+      }
+    ]
   },
   "work": [
     {
-      "name": "Microsoft",
+      "name": "Microsoft — Azure Stream Analytics",
+      "position": "Principal Software Engineer",
+      "startDate": "2022-08",
+      "summary": "Promoted Senior → Principal (2025). Real-time stream processing for Azure and Microsoft Fabric.",
+      "highlights": [
+        "Led State-Based Streaming (Dynamic Tables / Materialized Views) end to end, adding stateful SQL operators to ASA. Turned the largest internal customer's requirements into a design, aligned both teams, set the roadmap, and ran a feature crew of six to an MVP that met performance targets on first validation.",
+        "Primary technical contact for ASA's largest internal customer, a business-critical billing workload: run the weekly incident review and leadership reporting, and lead RCAs and high-severity mitigations.",
+        "Designed and built checkpointing and recovery for the RocksDB state store (incremental checkpoints, cleanup, disk quotas, event-time TTL), then hardened it for GA, merging 38 PRs in one half-year.",
+        "Became the sole Reference Data expert within 3 months: fixed a memory leak, substantially reducing memory per snapshot, cut exceptions by an order of magnitude, and unblocked datasets over 300 MB. Mentoring two engineers to take over.",
+        "Used AI agents (GitHub Copilot) to build 5 new end-to-end restart and fault-injection test scenarios covering failure combinations the existing suite missed."
+      ]
+    },
+    {
+      "name": "Microsoft — Identity Platform (Entra ID / Azure AD)",
       "position": "Senior Software Engineer",
-      "location": "Redmond, WA",
-      "startDate": "2020-04-20",
-      "summary": "We're in the big leagues now!",
+      "startDate": "2020-04",
+      "endDate": "2022-08",
       "highlights": [
-        "Full ownership of Reference Data feature for Azure Stream Analytics, including bug fixes, new features, and incident investigations",
-        "Led team of 3 to deliver analytics on capacity management",
-        "Designed and implemented parallel data pipeline using Azure Functions, reduced ingestion time from 5h to 20 minutes",
-        "Planned and executed urgent org-wide security update"
+        "Led Traffic Analytics, Identity's capacity-planning platform, with 2 engineers and a vendor team: built a fleet-wide utilization pipeline whose estimates informed new-region and cell-architecture buildouts, and introduced CI, automated deployment, and unit tests.",
+        "Ran emergency OS patching of Identity's server fleet in the 3 weeks before a critical vulnerability disclosure, coordinating Windows, fleet-management, and service teams; the fleet reached near-complete compliance within weeks.",
+        "Led the performance workstream: root-caused CPU spikes in the authentication service and gateway throughput issues, and built a repair-cost report that helped justify further platform investment."
       ]
     },
     {
       "name": "Groupon",
-      "position": "Software Engineer",
-      "location": "Seattle, WA",
-      "startDate": "2016-07-09",
-      "endDate": "2020-04-10",
-      "summary": "From my manager when I gave my 2 weeks notice: \"You're one of the sharpest person I've ever worked with.\"",
+      "position": "Software Engineer III",
+      "startDate": "2016-07",
+      "endDate": "2020-04",
+      "summary": "Intern (2015) to Software Engineer III.",
       "highlights": [
-        "Improved data freshness from 2 days to < 1 hour by building real-time data pipeline with Spark Streaming, HBase, and Kafka to target millions of users in real-time",
-        "Migrated existing backend API from Playframework to Dropwizard providing 5-10 times faster response time, RESTful API, and clean OOP design",
-        "Simplified Spark job submission from synchronous job submission with SQS to asynchronous submission using Apache Livy, significantly reduced codebase complexity and production issues while providing accurate job status",
-        "Migrated batch jobs from MapReduce / Hive to SparkSQL improving the performance by 5 times",
-        "Identified and mitigated Spark Job bottlenecks by utilizing spark caching, further improving performance by 20%",
-        "Encouraged a growth and sharing team culture by hosting monthly tech talk sessions"
+        "Built a real-time targeting pipeline (Spark Streaming, Kafka, HBase), cutting data latency for millions of users from 2 days to under 1 hour.",
+        "Prototyped as an intern, then delivered, the migration of batch jobs from MapReduce/Hive to SparkSQL (5× faster), with asynchronous submission via Apache Livy.",
+        "Migrated the backend API to Dropwizard (5–10× faster responses); built a 500K TPS, sub-50 ms microservice on Cassandra."
       ]
-    },
-    {
-      "name": "Groupon",
-      "position": "Software Engineer Intern",
-      "location": "Seattle, WA",
-      "startDate": "2015-05-04",
-      "endDate": "2015-08-28",
-      "summary": "The full-times were busy with the existing system, so I got to do all the glorious coding!",
-      "highlights": [
-        "Evaluated Spark and SparkSQL as replacement for existing Hadoop Implementation",
-        "Saw 5-10x performance increase, proposed migration plan and identified key blockers and potential solutions",
-        "Implemented metrics, API, and testing framework for low-latency microservice with Play API and Cassandra."
-      ]
-    },
-    {
-      "name": "Top Hat",
-      "position": "Fullstack Software Engineer Intern",
-      "location": "Toronto, ON",
-      "startDate": "2014-09-04",
-      "endDate": "2014-12-23",
-      "summary": "Fixed and wrote unit tests for ~40 bugs including XSS vulnerabilities, 2D distance calculations, and Excel export errors, totaling a weighted value of $192,840 (over 4 months). Chasing bugs across stacks was actually kind of fun. Led web accessibility project with a team of 2 making web interfaces ADA compliant. Feedback from stakeholder: \"There's a lot of work to be done, but overall good work!\""
     }
   ],
   "education": [
     {
       "institution": "University of Waterloo",
-      "studyType": "Bachelors of Computer Science",
-      "startDate": "2011-09-03",
-      "gpa": "3.73",
-      "endDate": "2016-04-20"
+      "area": "Computer Science",
+      "studyType": "Bachelor of Computer Science",
+      "startDate": "2011-09",
+      "endDate": "2016-04"
     }
   ],
   "skills": [
     {
-      "name": "Big Data",
+      "name": "Programming",
       "keywords": [
-        "SparkSQL",
-        "Spark",
-        "Streaming",
-        "Cassandra",
-        "HBase",
-        "Kafka"
-      ]
-    },
-    {
-      "name": "Database",
-      "keywords": [
-        "MySQL",
-        "Postgres",
-        "Cassandra",
-        "Hbase",
-        "Hibernate"
-      ]
-    },
-    {
-      "name": "Fullstack Web",
-      "keywords": [
+        "C#",
         "Java",
         "Scala",
         "Python",
-        "Javascript",
-        "REST",
-        "MVC",
-        "HTML",
-        "CSS"
+        "SQL",
+        "KQL"
       ]
     },
     {
-      "name": "Cloud",
+      "name": "Streaming & Storage",
+      "keywords": [
+        "Azure Stream Analytics",
+        "Spark Streaming",
+        "Kafka",
+        "Event Hubs",
+        "RocksDB",
+        "FASTER",
+        "Cassandra",
+        "HBase"
+      ]
+    },
+    {
+      "name": "Cloud & Reliability",
       "keywords": [
         "Azure",
-        "Azure Functions",
-        "C#",
-        "Kusto"
+        "Service Fabric",
+        "Kusto",
+        "Geneva",
+        "CI/CD",
+        "Incident response & RCA"
       ]
+    },
+    {
+      "name": "AI Tooling",
+      "keywords": [
+        "GitHub Copilot",
+        "AI agents for test design, triage, and code review"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "English",
+      "fluency": "Native speaker"
+    },
+    {
+      "language": "Mandarin",
+      "fluency": "Fluent"
     }
   ],
   "awards": [
@@ -152,16 +159,6 @@
       "name": "Timecatcher",
       "type": "Mobile",
       "description": "A smart calendar Android app which schedules a user's day using AI algorithms"
-    }
-  ],
-  "languages": [
-    {
-      "language": "English",
-      "fluency": "Native speaker"
-    },
-    {
-      "language": "Mandarin",
-      "fluency": "Fluent"
     }
   ]
 }
