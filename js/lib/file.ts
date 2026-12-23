@@ -1,5 +1,3 @@
-import { formatText } from './style'
-
 export class TerminalFile {
   public name: string
   public permissions: string
@@ -42,7 +40,7 @@ export class TerminalFile {
     ret += this.lastModified.toDateString()
     ret += '  '
     if (this.isDirectory) {
-      ret += formatText('cyan', this.name)
+      ret += this.name + '/'
     } else {
       ret += this.name
     }

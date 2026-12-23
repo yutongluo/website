@@ -1,18 +1,45 @@
 <!doctype html>
-<html lang="en-US">
+<html lang="en">
   <head>
     <meta charset="UTF-8">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>Terminal Resume</title>
-    <meta name="description" content="">
+    <title>Yutong Luo</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <link rel="shortcut icon" href="favicon.ico" />
-    <link rel="stylesheet" href="css/normalize.css">
-    <link rel="stylesheet" href="css/jquery-terminal.css">
-    <link rel="stylesheet" href="css/custom.css">
+    <link rel="icon" href="./favicon.ico">
+    <link rel="stylesheet" href="./css/custom.css">
   </head>
-  <body id="term">
-    <script type="module" src="js/main.ts"></script>
+  <body>
+    <main>
+      <header>
+        <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span><b>&gt;_</b> yutongluo.com</span>
+        <button id="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/></svg> Print<span> résumé</span></button>
+      </header>
+      <div class="screen">
+        <div class="intro">
+          <div>
+            <div class="welcome">Hello, I’m</div>
+            <h1></h1>
+            <div id="role"></div>
+            <div id="location"></div>
+          </div>
+          <img src="./landscape.svg" alt="">
+        </div>
+        <nav aria-label="Quick commands">
+          <h2>Commands</h2>
+          <div id="menu"></div>
+        </nav>
+        <div id="log" role="log" aria-label="Terminal output"></div>
+        <form autocomplete="off">
+          <label for="command">guest<span>@yutongluo</span> <b id="cwd">~</b> ❯</label>
+          <input id="command" aria-label="Command" placeholder="Type a command…" spellcheck="false" autocapitalize="off" enterkeyhint="go">
+          <button aria-label="Run command" title="Run command">↵</button>
+        </form>
+        <div id="suggestions" role="status"></div>
+      </div>
+      <footer><span><kbd>Tab</kbd> complete</span><span><kbd>↑</kbd> <kbd>↓</kbd> history</span><span><kbd>Ctrl</kbd> <kbd>L</kbd> clear</span></footer>
+    </main>
+    <div id="paper"></div>
+    <noscript>Enable JavaScript to explore this résumé.</noscript>
+    <script type="module" src="./js/main.ts"></script>
   </body>
 </html>

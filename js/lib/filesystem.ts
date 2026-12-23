@@ -1,5 +1,4 @@
 import { TerminalFile } from './file'
-import { formatText } from './style'
 
 export class FileSystem {
   public pwdStack: TerminalFile[]
@@ -70,7 +69,7 @@ export class FileSystem {
   pwd (): string {
     let path = ''
     for (let i = 0; i < this.pwdStack.length; i++) {
-      path += this.pwdStack[i].name
+      path += this.pwdStack[i]!.name
       if (i !== this.pwdStack.length - 1 && i !== 0) {
         // need to add a slash except for the root folder and the last folder
         path += '/'
@@ -123,7 +122,7 @@ export class FileSystem {
         // determine padding for formatting
         let sizePadding = 0; let userPadding = 0; let groupPadding = 0
         for (i = 0; i < files.length; i++) {
-          const file = files[i]
+          const file = files[i]!
           if (file.fileSize.toString().length > sizePadding) {
             sizePadding = file.fileSize.toString().length
           }
@@ -137,7 +136,7 @@ export class FileSystem {
 
         // print the files given the padding
         for (i = 0; i < files.length; i++) {
-          ret += files[i].printDetailedFile(sizePadding, userPadding, groupPadding)
+          ret += files[i]!.printDetailedFile(sizePadding, userPadding, groupPadding)
         }
       } else {
         // ls -l of a single file
@@ -151,10 +150,10 @@ export class FileSystem {
       if (targetFile.isDirectory) {
         const files = fileContent as TerminalFile[]
         for (i = 0; i < files.length; i++) {
-          if (files[i].isDirectory) {
-            ret += formatText('cyan', files[i].name)
+          if (files[i]!.isDirectory) {
+            ret += files[i]!.name + '/'
           } else {
-            ret += files[i].name
+            ret += files[i]!.name
           }
           ret += ' '
         }
@@ -179,7 +178,7 @@ function hasFile (directory: TerminalFile, fileName: string): TerminalFile | und
   }
   const content = directory.content as TerminalFile[]
   for (let i = 0; i < content.length; i++) {
-    if (content[i].name === fileName) {
+    if (content[i]!.name === fileName) {
       return content[i]
     }
   }
@@ -208,7 +207,7 @@ function followPath (stack: TerminalFile[], path: string, isValid?: (a: Terminal
   if (absolutePath) {
     // stack[0] should always be the root directory.
     // if absolute path, stack should start at the root directory.
-    stack = [stack[0]]
+    stack = [stack[0]!]
   }
 
   for (let i = 0; i < paths.length; i++) {
@@ -222,7 +221,7 @@ function followPath (stack: TerminalFile[], path: string, isValid?: (a: Terminal
       }
       continue
     }
-    temp = hasFile(arrLast(stack), paths[i])
+    temp = hasFile(arrLast(stack), paths[i]!)
     if (temp === undefined) {
       return undefined
     } else {
