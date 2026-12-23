@@ -1,6 +1,143 @@
-/* See https://github.com/jcubic/jquery.terminal/wiki/CSS-Style */
-.terminal {
-  --background: #002b36;
-  --error-color: #dc322f;
-  --color: #eee8d5;
+:root {
+  color-scheme: dark;
+  --surface: #101c29;
+  --edge: #293949;
+  --accent: #68e4be;
+  --muted: #a1b3c6;
+  --warm: #ffbd83;
+  font: 15px/1.6 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  background: #08111c;
+  color: #e6eef6;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  padding: 6vh 4vw;
+  background: radial-gradient(ellipse at 50% 35%, #16313e80, transparent 70%),
+              radial-gradient(#21303e 0.8px, transparent 1px) 0 0 / 22px 22px;
+}
+main {
+  margin: auto;
+  width: min(920px, 100%);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background: var(--surface);
+  border: 1px solid #354759;
+  border-radius: 15px;
+  box-shadow: 0 26px 80px #0006;
+}
+header, footer, header button, form, .intro, .lights {
+  display: flex;
+  align-items: center;
+}
+header, footer { color: var(--muted); font-size: 13px }
+header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  padding: 12px 22px;
+  background: #192838;
+  border-radius: 15px 15px 0 0;
+  border-bottom: 1px solid var(--edge);
+}
+.lights { gap: 8px }
+i { width: 11px; height: 11px; background: #fb817a; border-radius: 50% }
+i:nth-child(2) { background: #fbc16b }
+i:last-child { background: #65d7a2 }
+button, input { background: none; border: none; font: inherit; color: inherit; padding: 0 }
+button { cursor: pointer; border-radius: 5px }
+button:hover, b, .shortcut strong, label, .echo { color: var(--accent) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+header button { justify-self: end; padding: 3px; white-space: pre }
+svg { width: 16px; margin-right: 8px; stroke: currentColor; stroke-width: 1.7; fill: none }
+.screen { padding: 14px 5% 30px }
+.intro { justify-content: space-between; gap: 15px; padding: 14px 0 24px }
+.intro img { width: 41% }
+.welcome { color: var(--accent); font-weight: bold }
+h1 { margin: 4px 0; font-size: clamp(28px, 4vw, 43px); letter-spacing: -.05em; line-height: 1.25 }
+#role, label b, .role { color: var(--warm) }
+#role { font-size: 18px }
+#location, #suggestions { color: var(--muted); font-size: 14px; margin-top: 4px }
+h2 {
+  color: var(--muted);
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: .13em;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 10px;
+}
+h2::after { content: ""; height: 1px; background: var(--edge); flex: 1 }
+.shortcut {
+  display: grid;
+  grid-template-columns: 12em 1fr auto;
+  text-align: left;
+  width: 100%;
+  padding: 8px 10px;
+  align-items: baseline;
+}
+.shortcut strong::before { content: "❯"; margin-right: 14px; color: #618093 }
+.shortcut span { color: #c2cfdf }
+.shortcut b { color: #7993a8 }
+.shortcut:hover, .shortcut:focus-visible { background: #1a3140 }
+.shortcut:hover b { color: var(--accent) }
+form {
+  position: sticky;
+  bottom: 10px;
+  border: 1px solid #375468;
+  background: #0b1521;
+  border-radius: 8px;
+  margin-top: 24px;
+  padding: 12px 16px;
+  gap: 12px;
+}
+form:focus-within { border-color: #52b89f }
+label { white-space: nowrap; font-weight: bold }
+input { width: 0; flex: 1; caret-color: var(--accent) }
+input:focus { outline: none }
+input::placeholder, form button { color: #89a0b6 }
+form button { font-size: 20px; line-height: 1; padding: 3px }
+footer { padding: 15px 5%; gap: 28px; border-top: 1px solid var(--edge) }
+kbd { font: inherit; padding: 2px 5px; border: 1px solid #384b60; border-radius: 4px }
+#paper, #suggestions:empty { display: none }
+.result { margin-top: 24px; padding-top: 20px; border-top: 1px dashed #405367; scroll-margin: 12px }
+.echo { margin-bottom: 12px; font-weight: bold }
+section { margin: 22px 0 }
+article + article { margin-top: 14px }
+p { margin: 4px 0; display: block; white-space: pre-wrap }
+p:has(.detail) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px }
+.title { color: #9dd1ff; font-weight: bold }
+.detail { color: var(--muted); font-weight: normal }
+li { white-space: pre-wrap }
+ul { padding-left: 1.5em; margin: 6px 0 }
+a, li::marker { color: var(--accent) }
+@media (max-width: 700px) {
+  :root { font-size: 14px }
+  body { padding: 12px }
+  header { padding: 11px 14px }
+  header button span, footer, label span, .shortcut b { display: none }
+  .lights { gap: 4px }
+  i { width: 8px; height: 8px }
+  .intro { position: relative; display: block; padding: 20px 0 }
+  .intro img { width: 38%; max-width: 148px; position: absolute; right: 0; top: 0 }
+  h1 { margin-top: 28px }
+  .shortcut { grid-template-columns: 1fr; padding: 7px 0 }
+  .shortcut span { font-size: 13px; padding-left: 22px }
+  form { padding: 10px; gap: 6px; margin-top: 14px }
+  input { font-size: 16px }
+  input::placeholder { font-size: 12px }
+  .screen { padding-bottom: 18px }
+}
+@media print {
+  :root { color-scheme: light; background: white; font: 10pt/1.35 system-ui, sans-serif }
+  body { display: block; padding: 0; background: none }
+  main { display: none }
+  #paper { display: block; overflow-wrap: anywhere }
+  #paper * { color: black }
+  h2 { break-after: avoid; font-size: 11pt }
+  h2::after { background: #999 }
+  article { break-inside: avoid }
+  section:first-child { margin-top: 0 }
 }

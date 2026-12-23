@@ -1,7 +1,3 @@
 {
-	"editor.codeActionsOnSave": {
-		"source.fixAll.eslint": true
-	},
-	"eslint.validate": ["typescript"],
-	"editor.tabSize": 2
+  "editor.tabSize": 2
 }
